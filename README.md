@@ -16,6 +16,8 @@ Row-level data are **never** stored in this repository. See [DATA_POLICY.md](DAT
 Final plan: [analysis_plan/SAP_v1.0.md](analysis_plan/SAP_v1.0.md), written after reading only the data documentation. It was registered on the Open Science Framework (OSF) on 2026-11-11, before the clinical and genomic data were downloaded: <https://osf.io/eyq6b>.
 
 ## Results
+**Full results:** the results note reports every registered analysis, with the deviations and the limits: <https://doi.org/10.5281/zenodo.24726916>. The study page gives the main results with figures: <https://uhlconsultingllc.com/research/colorectal-sequencing-delay/>.
+
 Aggregate results only; counts below 11 are suppressed. Every number comes from the study's privacy-checked output tables, which are kept out of this repository (see [outputs/README.md](outputs/README.md)). The deviations log at the end of the plan lists what is published differently from the plan.
 
 **Who is in the analysis.** 1,485 patients are in the release. 701 had stage IV disease at diagnosis. 45 of those were left out because their first sequencing report came back after their follow-up ended, which leaves 656:
@@ -110,6 +112,6 @@ These are not in the registered plan. They were added after the results above we
 See the template steps: download the data yourself under the GENIE terms, set `config/paths.yml`, then run the scripts in `scripts/README.md`. Tests run on synthetic fixtures only.
 
 ## License and citation
-Code: MIT License. Data: AACR Project GENIE Consortium, Cancer Discov 2017;7:818-831; GENIE BPC CRC v2.0-public.
+Code: MIT License; release v1.0.0 is archived on Zenodo, <https://doi.org/10.5281/zenodo.24726755>. Data: AACR Project GENIE Consortium, Cancer Discov 2017;7:818-831; GENIE BPC CRC v2.0-public.
 
 Acknowledgment, as the AACR Project GENIE terms of use require: The authors would like to acknowledge the American Association for Cancer Research and its financial and material support in the development of the AACR Project GENIE registry, as well as members of the consortium for their commitment to data sharing. Interpretations are the responsibility of study authors.
