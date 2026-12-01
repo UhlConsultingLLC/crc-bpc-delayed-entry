@@ -1,0 +1,98 @@
+# The standard OMOP concepts the OMOP tables use (plan section 4d; sql/07_omop.sql), with the BPC
+# value each one stands for. Every ID and name was checked on Athena, the OHDSI vocabulary browser
+# (athena.ohdsi.org), on 2026-11-08: the concept is Standard and valid, and its name is copied exactly.
+#
+# A value with no entry here gets concept 0, OMOP's "no matching concept", and keeps its BPC text in
+# the matching *_source_value column. crcbpc.omop.unmapped() counts every such value, so a person
+# can add the missing concept after reading what the value means.
+#
+# Read by python/src/crcbpc/omop.py, which loads it into the table omop_concept_map.
+
+# naaccr_sex_code. Any other value (unknown, intersex) is 0.
+gender:
+  Male: {concept_id: 8507, concept_name: MALE, vocabulary: Gender}
+  Female: {concept_id: 8532, concept_name: FEMALE, vocabulary: Gender}
+
+# race_ethnicity holds race and ethnicity in one field. A combined group with no single OMOP race
+# (AAAPI: Asian and Pacific Islander), "Other" and "Unknown" are 0.
+race:
+  Non-Hispanic White: {concept_id: 8527, concept_name: White, vocabulary: Race}
+  Non-Hispanic Black: {concept_id: 8516, concept_name: Black or African American, vocabulary: Race}
+ethnicity:
+  Non-Hispanic White: {concept_id: 38003564, concept_name: Not Hispanic or Latino, vocabulary: Ethnicity}
+  Non-Hispanic Black: {concept_id: 38003564, concept_name: Not Hispanic or Latino, vocabulary: Ethnicity}
+  Hispanic/Latinx: {concept_id: 38003563, concept_name: Hispanic or Latino, vocabulary: Ethnicity}
+
+# The index cancer, by its ICD-O-3 site code (ca_d_site), matched on letters and digits only, so
+# "C18.7" and "C187" agree. A site with no entry falls back to "other". BPC gives a broad histology
+# category, not an ICD-O-3 morphology code, so the oncology-standard ICDO3 concepts can't be used.
+condition:
+  C18.0: {concept_id: 432837, concept_name: Primary malignant neoplasm of cecum, vocabulary: SNOMED}
+  C18.2: {concept_id: 4247719, concept_name: Primary malignant neoplasm of ascending colon, vocabulary: SNOMED}
+  C18.3: {concept_id: 438979, concept_name: Primary malignant neoplasm of hepatic flexure of colon, vocabulary: SNOMED}
+  C18.4: {concept_id: 432257, concept_name: Primary malignant neoplasm of transverse colon, vocabulary: SNOMED}
+  C18.5: {concept_id: 437798, concept_name: Primary malignant neoplasm of splenic flexure of colon, vocabulary: SNOMED}
+  C18.6: {concept_id: 441800, concept_name: Primary malignant neoplasm of descending colon, vocabulary: SNOMED}
+  C18.7: {concept_id: 436635, concept_name: Primary malignant neoplasm of sigmoid colon, vocabulary: SNOMED}
+  C18.8: {concept_id: 37160864, concept_name: Primary malignant neoplasm of overlapping sites of colon, vocabulary: SNOMED}
+  C18.9: {concept_id: 197500, concept_name: Primary malignant neoplasm of colon, vocabulary: SNOMED}
+  C19.9: {concept_id: 438699, concept_name: Primary malignant neoplasm of rectosigmoid junction, vocabulary: SNOMED}
+  C20.9: {concept_id: 74582, concept_name: Primary malignant neoplasm of rectum, vocabulary: SNOMED}
+  other: {concept_id: 37168850, concept_name: Malignant colorectal neoplasm, vocabulary: SNOMED}
+
+# stage_dx, recorded as a measurement that points at the diagnosis (OMOP's oncology convention).
+stage:
+  Stage IV: {concept_id: 1633308, concept_name: AJCC/UICC Stage 4, vocabulary: Cancer Modifier}
+
+# Each drug in a regimen, as its RxNorm ingredient. BPC's names are matched in lower case after a
+# trailing salt word (hydrochloride, calcium, sodium ...) is dropped: "Irinotecan Hydrochloride" is
+# irinotecan. Masked study drugs ("Investigational Drug") and combination names are 0.
+drug:
+  bevacizumab: {concept_id: 1397141, concept_name: bevacizumab, vocabulary: RxNorm}
+  capecitabine: {concept_id: 1337620, concept_name: capecitabine, vocabulary: RxNorm}
+  cetuximab: {concept_id: 1315411, concept_name: cetuximab, vocabulary: RxNorm}
+  fluorouracil: {concept_id: 955632, concept_name: fluorouracil, vocabulary: RxNorm}
+  irinotecan: {concept_id: 1367268, concept_name: irinotecan, vocabulary: RxNorm}
+  leucovorin: {concept_id: 1388796, concept_name: leucovorin, vocabulary: RxNorm}
+  oxaliplatin: {concept_id: 1318011, concept_name: oxaliplatin, vocabulary: RxNorm}
+  panitumumab: {concept_id: 19100985, concept_name: panitumumab, vocabulary: RxNorm}
+  regorafenib: {concept_id: 42903460, concept_name: regorafenib, vocabulary: RxNorm}
+  trifluridine: {concept_id: 905078, concept_name: trifluridine, vocabulary: RxNorm}
+  tipiracil: {concept_id: 35602757, concept_name: tipiracil, vocabulary: RxNorm}
+  pembrolizumab: {concept_id: 45775965, concept_name: pembrolizumab, vocabulary: RxNorm}
+  nivolumab: {concept_id: 45892628, concept_name: nivolumab, vocabulary: RxNorm}
+  ipilimumab: {concept_id: 40238188, concept_name: ipilimumab, vocabulary: RxNorm}
+  encorafenib: {concept_id: 1559914, concept_name: encorafenib, vocabulary: RxNorm}
+  ramucirumab: {concept_id: 44818489, concept_name: ramucirumab, vocabulary: RxNorm}
+  aflibercept: {concept_id: 40244266, concept_name: aflibercept, vocabulary: RxNorm}
+  levoleucovorin: {concept_id: 40168303, concept_name: levoleucovorin, vocabulary: RxNorm}
+
+# The tests. KRAS and NRAS record whether the first sample has a qualifying variant (section 4a),
+# with the variants as text; BRAF records p.V600E; MSI and MMR record each pathology result.
+measurement:
+  KRAS: {concept_id: 36203353, concept_name: "KRAS gene mutations found [Identifier] in Colorectal cancer specimen by Molecular genetics method Nominal", vocabulary: LOINC}
+  NRAS: {concept_id: 36203354, concept_name: "NRAS gene mutations found [Identifier] in Colorectal cancer specimen by Molecular genetics method Nominal", vocabulary: LOINC}
+  BRAF V600E: {concept_id: 40761516, concept_name: "BRAF gene p.Val600Glu [Presence] in Tissue by Molecular genetics method", vocabulary: LOINC}
+  MSI: {concept_id: 21493972, concept_name: "Microsatellite instability [Interpretation] in Cancer specimen Qualitative", vocabulary: LOINC}
+  MMR: {concept_id: 1617420, concept_name: "DNA mismatch repair in Cancer specimen by Immune stain Narrative", vocabulary: LOINC}
+
+# The answers. The MSI and MMR keys are BPC's result labels, word for word (03_msi_mmr.sql). LOINC has
+# no answer named "MSS", so a stable result is LOINC's "Stable"; MMR results use SNOMED's
+# "Deficient" and "Intact" (the MMR proteins are intact).
+value:
+  Detected: {concept_id: 45877985, concept_name: Detected, vocabulary: LOINC}
+  Not detected: {concept_id: 45880296, concept_name: Not detected, vocabulary: LOINC}
+  "MSI-H: HIGH": {concept_id: 21499079, concept_name: MSI-H, vocabulary: LOINC}
+  "MSS: STABLE": {concept_id: 45879403, concept_name: Stable, vocabulary: LOINC}
+  "MSI-L: LOW or instability in < 30% of microsatellite markers": {concept_id: 21498576, concept_name: MSI-L, vocabulary: LOINC}
+  "Loss of nuclear expression of one or more MMR proteins; deficient mismatch repair": {concept_id: 4126680, concept_name: Deficient, vocabulary: SNOMED}
+  "No loss of nuclear expression of MMR proteins: No evidence of deficient mismatch repair (low probability of MSI-H): proficient": {concept_id: 4008705, concept_name: Intact, vocabulary: SNOMED}
+  Indeterminate/Not stated: {concept_id: 45884091, concept_name: Indeterminate, vocabulary: LOINC}
+
+# Where every row comes from: a curated registry abstracted from medical records.
+type:
+  Registry: {concept_id: 32879, concept_name: Registry, vocabulary: Type Concept}
+
+# The field a stage measurement points at (measurement.meas_event_field_concept_id).
+field:
+  condition_occurrence.condition_occurrence_id: {concept_id: 1147127, concept_name: condition_occurrence.condition_occurrence_id, vocabulary: CDM}

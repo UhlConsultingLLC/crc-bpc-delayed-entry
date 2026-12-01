@@ -1,0 +1,28 @@
+name: tests
+on: [push, pull_request]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install and test (synthetic fixtures only)
+        run: |
+          pip install -e "python[test]"
+          pytest python/tests -q
+
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"          # the version renv.lock records
+          use-public-rspm: true       # ready-built Linux packages
+      - name: Install the R packages at the versions in renv.lock
+        uses: r-lib/actions/setup-renv@v2
+      - name: Test (synthetic fixtures only)
+        run: Rscript -e 'testthat::test_dir("R/tests/testthat", stop_on_failure = TRUE)'

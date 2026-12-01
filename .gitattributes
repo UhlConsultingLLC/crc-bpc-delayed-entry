@@ -1,0 +1,7 @@
+# Keep scripts with LF line endings so they run the same on Windows, Linux and GitHub Actions
+* text=auto
+*.py text eol=lf
+*.R text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

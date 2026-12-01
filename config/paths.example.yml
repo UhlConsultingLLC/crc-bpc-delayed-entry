@@ -1,0 +1,3 @@
+# Copy this file to config/paths.yml (which git ignores) and edit data_dir.
+# data_dir must be on local disk, NOT inside OneDrive, Dropbox, Google Drive or iCloud.
+data_dir: C:/data/bpc_crc_2.0

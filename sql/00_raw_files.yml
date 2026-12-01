@@ -1,0 +1,169 @@
+# The raw tables: which file each one is read from, and a fixed type for every column the plan
+# uses, so DuckDB never has to guess it. Other columns are read with DuckDB's own guesses.
+# Read by both builds: python/src/crcbpc/db.py and R/cohort.R. One list, so the two builds
+# can't load a file differently.
+#
+# folder: "clinical" or "genomic" (the two Synapse downloads; the fixture has both in one folder).
+# optional: true means the table is made only if its file is there (truth.csv exists only in
+# the made-up data).
+#
+# Times in days or months are DOUBLE: decimals are allowed, because whole days aren't
+# confirmed in the real files.
+
+raw_patient:
+  file: patient_level_dataset.csv
+  folder: clinical
+  types:
+    record_id: VARCHAR
+    institution: VARCHAR
+    redacted: VARCHAR          # "Yes"/"No": as text, or DuckDB would guess BOOLEAN
+    birth_year: INTEGER
+    naaccr_sex_code: VARCHAR
+    race_ethnicity: VARCHAR
+
+raw_cancer:
+  file: cancer_level_dataset_index.csv
+  folder: clinical
+  types:
+    record_id: VARCHAR
+    ca_seq: INTEGER
+    redcap_ca_index: VARCHAR
+    dob_ca_dx_days: DOUBLE
+    age_dx: DOUBLE
+    ca_d_site: VARCHAR
+    ca_hist_adeno_squamous: VARCHAR
+    stage_dx: VARCHAR
+    crc_type: VARCHAR
+    os_dx_status: INTEGER
+    tt_os_dx_days: DOUBLE
+
+raw_report:
+  file: cancer_panel_test_level_dataset.csv
+  folder: clinical
+  types:
+    record_id: VARCHAR
+    ca_seq: INTEGER
+    cpt_number: INTEGER
+    cpt_n_ca_seq: INTEGER
+    dob_cpt_report_days: DOUBLE
+    dx_cpt_rep_days: DOUBLE
+    dx_cpt_rep_mos: DOUBLE
+    cpt_report_post_death: INTEGER
+    cpt_report_post_last_alive: INTEGER
+    cpt_genie_sample_id: VARCHAR
+    sample_type: VARCHAR
+    cpt_seq_assay_id: VARCHAR
+    cpt_seq_date: VARCHAR      # the year of sequencing, stored as text
+
+raw_mutation:
+  file: data_mutations_extended.txt
+  folder: genomic
+  types:
+    Hugo_Symbol: VARCHAR
+    Variant_Classification: VARCHAR
+    HGVSp_Short: VARCHAR
+    Tumor_Sample_Barcode: VARCHAR
+
+# Cancers that aren't BPC Project cancers: used only to find other colorectal primaries (plan 4b).
+raw_cancer_other:
+  file: cancer_level_dataset_non_index.csv
+  folder: clinical
+  types:
+    record_id: VARCHAR
+    ca_seq: INTEGER
+    redcap_ca_index: VARCHAR
+    ca_type: VARCHAR
+
+# One row per pathology report: 45 specimen columns, and up to three MSI and three MMR results,
+# each with its own report date in days from birth.
+raw_pathology:
+  file: pathology_report_level_dataset.csv
+  folder: clinical
+  types:
+    record_id: VARCHAR
+    path_proc_number: INTEGER
+    path_rep_number: INTEGER
+    path_ca_type1: VARCHAR
+    path_ca_type2: VARCHAR
+    path_ca_type3: VARCHAR
+    path_ca_type4: VARCHAR
+    path_ca_type5: VARCHAR
+    path_ca_type6: VARCHAR
+    path_ca_type7: VARCHAR
+    path_ca_type8: VARCHAR
+    path_ca_type9: VARCHAR
+    path_ca_type10: VARCHAR
+    path_ca_type11: VARCHAR
+    path_ca_type12: VARCHAR
+    path_ca_type13: VARCHAR
+    path_ca_type14: VARCHAR
+    path_ca_type15: VARCHAR
+    path_ca_type16: VARCHAR
+    path_ca_type17: VARCHAR
+    path_ca_type18: VARCHAR
+    path_ca_type19: VARCHAR
+    path_ca_type20: VARCHAR
+    path_ca_type21: VARCHAR
+    path_ca_type22: VARCHAR
+    path_ca_type23: VARCHAR
+    path_ca_type24: VARCHAR
+    path_ca_type25: VARCHAR
+    path_ca_type26: VARCHAR
+    path_ca_type27: VARCHAR
+    path_ca_type28: VARCHAR
+    path_ca_type29: VARCHAR
+    path_ca_type30: VARCHAR
+    path_ca_type31: VARCHAR
+    path_ca_type32: VARCHAR
+    path_ca_type33: VARCHAR
+    path_ca_type34: VARCHAR
+    path_ca_type35: VARCHAR
+    path_ca_type36: VARCHAR
+    path_ca_type37: VARCHAR
+    path_ca_type38: VARCHAR
+    path_ca_type39: VARCHAR
+    path_ca_type40: VARCHAR
+    path_ca_type41: VARCHAR
+    path_ca_type42: VARCHAR
+    path_ca_type43: VARCHAR
+    path_ca_type44: VARCHAR
+    path_ca_type45: VARCHAR
+    msi_result: VARCHAR
+    msi_result_2: VARCHAR
+    msi_result_3: VARCHAR
+    mmr_result: VARCHAR
+    mmr_result_2: VARCHAR
+    mmr_result_3: VARCHAR
+    msi_prepaint: DOUBLE
+    msi_prepaint_2: DOUBLE
+    msi_prepaint_3: DOUBLE
+    mmr_prepaint: DOUBLE
+    mmr_prepaint_2: DOUBLE
+    mmr_prepaint_3: DOUBLE
+
+# One row per drug regimen. Used only for S2, survival from the start of first-line treatment
+# (plan section 7).
+raw_regimen:
+  file: regimen_cancer_level_dataset.csv
+  folder: clinical
+  types:
+    record_id: VARCHAR
+    ca_seq: INTEGER
+    regimen_number_within_cancer: INTEGER
+    redcap_ca_index: VARCHAR
+    dx_reg_start_int: DOUBLE
+    os_g_status: INTEGER
+    tt_os_g_days: DOUBLE
+
+# Made-up data only: what only the generator knows.
+raw_truth:
+  file: truth.csv
+  folder: clinical
+  optional: true
+  types:
+    record_id: VARCHAR
+    true_group: VARCHAR
+    stage_dx: VARCHAR
+    true_death_day: INTEGER
+    true_first_report_day: INTEGER
+    true_msi: VARCHAR

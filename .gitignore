@@ -1,0 +1,43 @@
+# Real data never enters the repository (see DATA_POLICY.md)
+data/
+raw/
+derived/
+*.maf
+*.seg
+*.parquet
+*.rds
+*.h5ad
+*.sas7bdat
+*.duckdb
+*.duckdb.wal
+
+# Local settings and secrets: never commit
+config/paths.yml
+.Renviron
+.Rprofile.local
+.synapseConfig
+.env
+
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+renv/library/
+.Rproj.user/
+.Rhistory
+.RData
+.quarto/
+_freeze/
+
+# Drafts that may contain unsuppressed numbers
+outputs/private/
+
+# Kept private: working notes, the run checklist, the results-note drafts, and the result tables
+NEXT_STEPS.md
+RUN_WORKPLAN.md
+RUN_WORKPLAN.pdf
+results_note/
+outputs/*
+!outputs/README.md
