@@ -1,0 +1,30 @@
+{
+    "title": "Code for a registered study of sequencing delay and survival by tumor genotype in stage IV colorectal cancer",
+    "description": "<p>Analysis code for the study preregistered on OSF (https://osf.io/eyq6b; DOI 10.17605/OSF.IO/EYQ6B): sequencing delay and survival by tumor genotype in stage IV colorectal cancer, using the AACR Project GENIE BioPharma Collaborative CRC v2.0-public release.</p><p>R and Python code, SQL and scripts, with automated tests on synthetic data only, the registered plan and the provenance log of the download and the run. No patient-level data and no result tables are included. The results are on the study page (https://uhlconsultingllc.com/research/colorectal-sequencing-delay/) and in the study's results note.</p>",
+    "upload_type": "software",
+    "version": "1.0.0",
+    "creators": [
+        {
+            "name": "Uhl, Christopher"
+        }
+    ],
+    "license": "mit",
+    "access_right": "open",
+    "language": "eng",
+    "keywords": [
+        "colorectal cancer",
+        "delayed entry",
+        "left truncation",
+        "survival analysis",
+        "GENIE BPC",
+        "R",
+        "Python"
+    ],
+    "related_identifiers": [
+        {
+            "identifier": "https://doi.org/10.17605/OSF.IO/EYQ6B",
+            "relation": "isSupplementTo",
+            "resource_type": "publication-other"
+        }
+    ]
+}
